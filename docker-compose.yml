@@ -1,0 +1,29 @@
+services:
+  web:
+    build:
+      context: apps/web
+      dockerfile: ../../Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      - API_URL=http://api:8000
+
+  api:
+    build:
+      context: apps/api
+    ports:
+      - "8000:8000"
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: studio
+      POSTGRES_DB: studio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
